@@ -1,0 +1,16 @@
+<RCC>
+    <qresource>
+        <file>DesktopView.qmlproject</file>
+        <file>DesktopView/Constants.qml</file>
+        <file>DesktopView/EventListModel.qml</file>
+        <file>DesktopView/EventListSimulator.qml</file>
+        <file>DesktopView/qmldir</file>
+        <file>DesktopViewContent/App.qml</file>
+        <file>DesktopViewContent/components/TopButton.qml</file>
+        <file>DesktopViewContent/images/close.svg</file>
+        <file>DesktopViewContent/images/fullscreen-exit.svg</file>
+        <file>DesktopViewContent/images/fullscreen.svg</file>
+        <file>DesktopViewContent/images/subtract-fill.svg</file>
+        <file>qtquickcontrols2.conf</file>
+    </qresource>
+</RCC>

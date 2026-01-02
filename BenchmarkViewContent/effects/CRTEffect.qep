@@ -1,0 +1,91 @@
+{
+    "QEP": {
+        "fragmentCode": [
+            "void main() {",
+            "    fragColor = texture(iSource, texCoord);",
+            "    @nodes",
+            "    fragColor = fragColor * qt_Opacity;",
+            "}",
+            ""
+        ],
+        "nodes": [
+            {
+                "custom": true,
+                "description": "This is an empty effect node for user to customize.",
+                "enabled": true,
+                "fragmentCode": [
+                    "vec2 curve(vec2 uv)",
+                    "{",
+                    "\tuv = (uv - 0.5) * 2.0;",
+                    "\tuv.x *= 1.0 + pow((abs(uv.y) / 8.0), 2.0);",
+                    "\tuv.y *= 1.0 + pow((abs(uv.x) / 8.0), 2.0);",
+                    "\tuv  = (uv / 2.0) + 0.5;",
+                    "\treturn uv;",
+                    "}",
+                    "",
+                    "@main",
+                    "{",
+                    "    vec2 q = fragCoord.xy / iResolution.xy;",
+                    "    vec2 uv = q;",
+                    "    uv = curve( uv );",
+                    "    vec3 oricol = texture( iSource, vec2(q.x,q.y) ).xyz;",
+                    "    vec3 col;",
+                    "\tfloat x =  sin(0.3*iTime+uv.y*21.0)*sin(0.7*iTime+uv.y*29.0)*sin(0.3+0.33*iTime+uv.y*31.0)*0.0017;",
+                    "",
+                    "    col.r = texture(iSource,vec2(x+uv.x+0.0005,uv.y+0.0005)).x+0.02;",
+                    "    col.g = texture(iSource,vec2(x+uv.x+0.0000,uv.y-0.0005)).y+0.02;",
+                    "    col.b = texture(iSource,vec2(x+uv.x-0.0005,uv.y+0.0000)).z+0.02;",
+                    "",
+                    "    col = clamp(col*0.6+0.4*col*col*1.0,0.0,1.0);",
+                    "",
+                    "    float vig = (0.0 + 1.0*46.0*uv.x*uv.y*(1.0-uv.x)*(1.0-uv.y));",
+                    "\tcol *= vec3(pow(vig,0.3));",
+                    "",
+                    "    col *= vec3(0.95,1.05,0.95);",
+                    "\tcol *= 2.8;",
+                    "",
+                    "\tfloat scans = clamp( 0.35+0.35*sin(3.5*iTime+uv.y*iResolution.y*1.5), 0.0, 1.0);",
+                    "\t",
+                    "\tfloat s = pow(scans,1.7);",
+                    "\tcol = col*vec3( 0.4+0.7*s) ;",
+                    "",
+                    "    col *= 1.0+0.01*sin(110.0*iTime);",
+                    "\tif (uv.x < 0.0 || uv.x > 1.0)",
+                    "\t\tcol *= 0.0;",
+                    "\tif (uv.y < 0.0 || uv.y > 1.0)",
+                    "\t\tcol *= 0.0;",
+                    "\t",
+                    "\tcol*=1.0-0.65*vec3(clamp((mod(fragCoord.x, 2.0)-1.0)*2.0,0.0,1.0));",
+                    "\t",
+                    "    float comp = smoothstep( 0.1, 0.9, sin(iTime) );",
+                    " ",
+                    "",
+                    "    fragColor = vec4(col,1.0);",
+                    "}"
+                ],
+                "id": "custom_effect",
+                "name": "Custom",
+                "version": 1,
+                "vertexCode": [
+                    "@main",
+                    "{",
+                    "}"
+                ]
+            }
+        ],
+        "previewColor": "#dddddd",
+        "previewImage": "images/preview0.png",
+        "tool": "EffectComposer",
+        "version": 1,
+        "vertexCode": [
+            "void main() {",
+            "    texCoord = qt_MultiTexCoord0;",
+            "    fragCoord = qt_Vertex.xy;",
+            "    vec2 vertCoord = qt_Vertex.xy;",
+            "    @nodes",
+            "    gl_Position = qt_Matrix * vec4(vertCoord, 0.0, 1.0);",
+            "}",
+            ""
+        ]
+    }
+}
