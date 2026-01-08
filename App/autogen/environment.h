@@ -10,6 +10,7 @@
 
 Q_IMPORT_QML_PLUGIN(BenchmarkViewPlugin)
 Q_IMPORT_QML_PLUGIN(BenchmarkViewContentPlugin)
+Q_IMPORT_QML_PLUGIN(DesktopViewPlugin)
 Q_IMPORT_QML_PLUGIN(Generated_EffectsPlugin)
 Q_IMPORT_QML_PLUGIN(Generated_Effects_CRTEffectPlugin)
 Q_IMPORT_QML_PLUGIN(Generated_QtQuick3D_DUCKPlugin)
